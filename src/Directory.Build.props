@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>15.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Authors>James McMahon</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/ScottishTapWater/UnionResults</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ScottishTapWater/UnionResults</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <ArchonSettingsFile>$(MSBuildThisFileDirectory)../.archonanalysers</ArchonSettingsFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ArchonAnalysers" Version="1.0.1" PrivateAssets="all" />
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

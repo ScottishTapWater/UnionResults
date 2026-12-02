@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and validate package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSION: 0.0.0-ci
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore src/UnionResults.slnx
+      - name: Build
+        run: dotnet build src/UnionResults.slnx -c Release --no-restore -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true
+      - name: Check formatting
+        run: dotnet format src/UnionResults.slnx --verify-no-changes --no-restore
+      - name: Pack
+        run: dotnet pack src/UnionResults.slnx -c Release --no-build --no-restore -o artifacts/packages -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true
+      - name: Check package layout
+        run: bash .github/scripts/check-package.sh "$VERSION"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
+      - name: Test
+        run: dotnet test --solution src/UnionResults.slnx -c Release --no-build --no-restore --report-trx --results-directory "$GITHUB_WORKSPACE/artifacts/test-results"
+      - name: Upload test results
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: test-results
+          path: artifacts/test-results/
+          if-no-files-found: warn

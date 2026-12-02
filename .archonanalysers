@@ -1,0 +1,1 @@
+archon_003.forbidden_references = UnionResults->UnionResults.Http, UnionResults.Json->UnionResults, UnionResults.Json->UnionResults.Http, UnionResults->Microsoft.CodeAnalysis*, UnionResults.Json->Microsoft.CodeAnalysis*, UnionResults.Http->Microsoft.CodeAnalysis*

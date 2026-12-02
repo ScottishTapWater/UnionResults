@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="UnionResults/UnionResults.csproj" />
+  <Project Path="UnionResults.Http/UnionResults.Http.csproj" />
+  <Project Path="UnionResults.Json/UnionResults.Json.csproj" />
+  <Project Path="UnionResults.Json.Analyser/UnionResults.Json.Analyser.csproj" />
+  <Project Path="UnionResults.Json.Analyser/CodeFixes/UnionResults.Json.CodeFixes.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="UnionResults.Tests.Unit/UnionResults.Tests.Unit.csproj" />
+    <Project Path="UnionResults.Http.Tests/UnionResults.Http.Tests.csproj" />
+    <Project Path="UnionResults.Json.Tests.Unit/UnionResults.Json.Tests.Unit.csproj" />
+    <Project Path="UnionResults.Json.Analyser.Tests.Unit/UnionResults.Json.Analyser.Tests.Unit.csproj" />
+  </Folder>
+</Solution>

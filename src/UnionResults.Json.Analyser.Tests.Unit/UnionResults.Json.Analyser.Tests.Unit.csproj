@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <PreserveCompilationReferences>true</PreserveCompilationReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit" Version="1.68.4" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Analyzer.Testing" Version="1.1.4" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.CodeFix.Testing" Version="1.1.4" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.9.0" />
+    <!-- Override the vulnerable version brought in by the testing framework's NuGet.Packaging dependency. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" PrivateAssets="all" />
+    <ProjectReference Include="../UnionResults.Json/UnionResults.Json.csproj" />
+    <ProjectReference Include="../UnionResults.Json.Analyser/UnionResults.Json.Analyser.csproj" />
+    <ProjectReference Include="../UnionResults.Json.Analyser/CodeFixes/UnionResults.Json.CodeFixes.csproj" />
+  </ItemGroup>
+</Project>
