@@ -1,7 +1,13 @@
-# UnionResults
+[![Release workflow](https://img.shields.io/github/actions/workflow/status/ScottishTapWater/UnionResults/cd.yml?style=for-the-badge&branch=main)](https://github.com/ScottishTapWater/UnionResults/actions/workflows/cd.yml)
+![Top language](https://img.shields.io/github/languages/top/ScottishTapWater/UnionResults?style=for-the-badge)
+[![Licence](https://img.shields.io/github/license/ScottishTapWater/UnionResults?style=for-the-badge)](LICENSE)
+[![NuGet version including prereleases](https://img.shields.io/nuget/vpre/UnionResults?style=for-the-badge)](https://www.nuget.org/packages/UnionResults)
+[![NuGet downloads](https://img.shields.io/nuget/dt/UnionResults?style=for-the-badge)](https://www.nuget.org/packages/UnionResults)
+![Made in Scotland](https://raw.githubusercontent.com/ScottishTapWater/custom-badges/master/made-in/made-in-scotland.svg)
 
-[![CI](https://github.com/ScottishTapWater/UnionResults/actions/workflows/ci.yml/badge.svg)](https://github.com/ScottishTapWater/UnionResults/actions/workflows/ci.yml)
-[![NuGet](https://img.shields.io/nuget/v/UnionResults.svg)](https://www.nuget.org/packages/UnionResults)
+---
+
+# UnionResults
 
 Represent a successful value or an expected failure as a native C# union. The runtime packages target .NET 11.
 
